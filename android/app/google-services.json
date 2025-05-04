@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "325411792071",
+    "project_id": "bakulfresh-f3df4",
+    "storage_bucket": "bakulfresh-f3df4.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:325411792071:android:540d1f9fa372c2eedc4ae2",
+        "android_client_info": {
+          "package_name": "com.bakulfresh.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "325411792071-a867rlpt5mf566s9pjk8j1qq3bg6enh1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3_geQEbbps9pGrbuGD_i-7Dp5qRTeOBI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "325411792071-a867rlpt5mf566s9pjk8j1qq3bg6enh1.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "325411792071-f5uo2ovrlgkn3u48g35flj15rr1005nv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.bakulfresh.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

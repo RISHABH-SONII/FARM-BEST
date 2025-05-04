@@ -1,0 +1,46 @@
+import 'dart:ui';
+
+class AppColors {
+  static const Color white = Color(0xFFFFFFFF);
+  static const Color main = Color(0xFF049545);
+  static const Color main1 = Color(0xFFFE8C4A);
+  static const Color mainLight = Color(0x9D6FBC4A);
+  static const Color mainLight1 = Color(0xFFFFC5A3);
+  static const Color mainLight2 = Color(0xFFFFF2EB);
+  static const Color mainLight3 = Color(0xFFFEEAD7);
+  static const Color grey = Color(0xFF707986);
+  static const Color grey2 = Color(0xFF6A6C81);
+  static const Color antiFlashWhite = Color(0xFFF0F0F0);
+  static const Color greyLight = Color(0xFFF9F9F9);
+  static const Color greyLight1 = Color(0xFFDCDCDC);
+  static const Color greyLight2 = Color(0xFFCDD2D7);
+  static const Color greyLight3 = Color(0xFFE8EEF3);
+  static const Color greyLight4 = Color(0xFFF6F8FB);
+  static const Color greyLight5 = Color(0xFFF5F5F5);
+  static const Color greyLight6 = Color(0xFFD8DDE2);
+  static const Color greyLight7 = Color(0xFFD9D9D9);
+  static const Color greyLight8 = Color(0xFF87848A);
+  static const Color transparent = Color(0x5AFFFFFF);
+  static const Color transparent1 = Color(0xFFFFFF);
+  static const Color green = Color(0xFF51AA26);
+  static const Color sonic_silver = Color(0xFF787878);
+  static const Color greenLight = Color(0xFFEEFFDD);
+  static const Color greenLight1 = Color(0xFFB9FF97);
+  static const Color greenLight2 = Color(0xFFF6FFF1);
+  static const Color greenLight3 = Color(0xFFEFFFDC);
+  static const Color greenLight4 = Color(0xFF61B937);
+  static const Color greenLight5 = Color(0xFF34A300);
+  static const Color F51515 = Color(0xFFF51515);
+  static const Color F1FFE3 = Color(0xFFF1FFE3);
+  static const Color FFE5EA = Color(0xFFFFE5EA);
+  static const Color FF5935 = Color(0xFFFF5935);
+  static const Color FED7D7 = Color(0xFFFED7D7);
+  static const Color E2F8D8 = Color(0xFFE2F8D8);
+  static const Color FB773B = Color(0xFFFB773B);
+  static const Color F707986 = Color(0xFF707986);
+  static const Color black = Color(0xFF000000);
+  static const Color chineseWhite = Color(0xFFDFF1D7);
+  static const Color teaGreen = Color(0xFFD7EDCD);
+  static const Color ghostWhite = Color(0xFFF7F9FA);
+  static const Color platinum = Color(0xFFe7e7e7);
+}
