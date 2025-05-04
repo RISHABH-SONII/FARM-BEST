@@ -28,15 +28,31 @@ class HomeRepository extends IHomeRepository {
 
   @override
   Future<HomeResponse?> getHome() async {
-    String token = getIt<SharedPref>().verifyOtpResponse?.data.accessToken??"";
+    String? token = getIt<SharedPref>().verifyOtpResponse?.data.accessToken;
+    if (token == null || token.isEmpty) {
+      debugPrint("❌ No token found! Cannot call home API.");
+      throw Exception('Invalid or missing token');
+    }
     String bearerToken = "${Constants.Bearer} $token";
     debugPrint("bearer-token-->$bearerToken");
-    final response = await checkDioError(restClient.home(bearerToken));
-    if (response?.data != null) {
-      HomeResponse x = HomeResponse.fromJson(response!.data);
-      return x;
+    try {
+      final response = await checkDioError(restClient.home(bearerToken));
+      if (response?.data != null) {
+        debugPrint("Raw home response: ${response!.data}");
+        HomeResponse x = HomeResponse.fromJson(response.data);
+        return x;
+      }
+    } catch (e, stackTrace) {
+      debugPrint("Error parsing home response: $e");
+      debugPrint("Stack trace: $stackTrace");
+      rethrow;
     }
-    return null;
+    // final response = await checkDioError(restClient.home(bearerToken));
+    // if (response?.data != null) {
+    //   HomeResponse x = HomeResponse.fromJson(response!.data);
+    //   return x;
+    // }
+    // return null;
   }
 
   @override

@@ -571,28 +571,28 @@ class _HomeScreen extends State<HomeScreen> with TickerProviderStateMixin {
                                 )),
 
                             // first green banner
-                            Visibility(
-                              visible: membershipActive || showDailyBanner,
-                              child: Padding(
-                                  padding:
-                                      const EdgeInsets.only(left: 0, right: 0),
-                                  child: Column(
-                                    children: [
-                                      /*Container(
-                                            color: AppColors.greyLight,
-                                            height: 10,
-                                          ),*/
-                                      Padding(
-                                        padding: const EdgeInsets.all(5),
-                                        child: membershipCard(state),
-                                      ),
-                                      /*Container(
-                                            color: AppColors.greyLight,
-                                            height: 10,
-                                          ),*/
-                                    ],
-                                  )),
-                            ),
+                            // Visibility(
+                            //   visible: membershipActive || showDailyBanner,
+                            //   child: Padding(
+                            //       padding:
+                            //           const EdgeInsets.only(left: 0, right: 0),
+                            //       child: Column(
+                            //         children: [
+                            //           /*Container(
+                            //                 color: AppColors.greyLight,
+                            //                 height: 10,
+                            //               ),*/
+                            //           Padding(
+                            //             padding: const EdgeInsets.all(5),
+                            //             child: membershipCard(state),
+                            //           ),
+                            //           /*Container(
+                            //                 color: AppColors.greyLight,
+                            //                 height: 10,
+                            //               ),*/
+                            //         ],
+                            //       )),
+                            // ),
 
                             // Search bar
                             InkWell(
@@ -696,15 +696,15 @@ class _HomeScreen extends State<HomeScreen> with TickerProviderStateMixin {
                                                 ),
                                               ),
                                               onTap: () {
-                                                if (membershipActive) {
-                                                  MixpanelController()
-                                                      .daily_vegetable_banner_clicked(
-                                                          item?.action ?? "");
-                                                } else {
+                                                // if (membershipActive) {
+                                                //   MixpanelController()
+                                                //       .daily_vegetable_banner_clicked(
+                                                //           item?.action ?? "");
+                                                // } else {
                                                   MixpanelController()
                                                       .promotional_banner_clicked(
                                                           item?.action ?? "");
-                                                }
+                                                // }
                                                 navigate(item?.action ?? "");
                                               },
                                             );
@@ -733,39 +733,38 @@ class _HomeScreen extends State<HomeScreen> with TickerProviderStateMixin {
                                   ],
                                 )),
 
-                            Visibility(
-                                visible: !membershipActive &&
-                                    showDailyBanner == false,
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    const SizedBox(
-                                      height: 10,
-                                    ),
-                                    Container(
-                                      padding: EdgeInsets.all(10),
-                                      child: const Text(
-                                        Constants.howBakulFreshWorks,
-                                        style: TextStyle(
-                                            fontSize: Fontsize.heading1,
-                                            fontFamily: 'Ubuntu',
-                                            fontWeight: FontWeight.bold),
-                                      ),
-                                    ),
-                                    provideSteps(state),
-                                    Container(
-                                      color: AppColors.greyLight,
-                                      height: 10,
-                                    ),
-                                  ],
-                                )),
+                            // Visibility(
+                            //     visible: !membershipActive &&
+                            //         showDailyBanner == false,
+                            //     child: Column(
+                            //       crossAxisAlignment: CrossAxisAlignment.start,
+                            //       children: [
+                            //         const SizedBox(
+                            //           height: 10,
+                            //         ),
+                            //         Container(
+                            //           padding: EdgeInsets.all(10),
+                            //           child: const Text(
+                            //             Constants.howBakulFreshWorks,
+                            //             style: TextStyle(
+                            //                 fontSize: Fontsize.heading1,
+                            //                 fontFamily: 'Ubuntu',
+                            //                 fontWeight: FontWeight.bold),
+                            //           ),
+                            //         ),
+                            //         provideSteps(state),
+                            //         Container(
+                            //           color: AppColors.greyLight,
+                            //           height: 10,
+                            //         ),
+                            //       ],
+                            //     )),
 
                             const SizedBox(
                               height: 0,
                             ),
 
                             // Shop by Category
-
                             Visibility(
                               visible: state.homeResponse.data?.productCategories != null,
                               child: Column(
@@ -1064,10 +1063,6 @@ class _HomeScreen extends State<HomeScreen> with TickerProviderStateMixin {
                            //      ],
                            //    ),
                            //  ),
-
-                            //Deal of the day
-                            
-                            // deal of the day
 
 
                             //deal of the day
@@ -1857,74 +1852,74 @@ class _HomeScreen extends State<HomeScreen> with TickerProviderStateMixin {
     }
   }
 
-  membershipCard(SuccessHome state) {
-    var item = state.homeResponse.data;
-    var hex = item?.dailyBanner?.colorCode;
-    String? cleanedHex = hex?.substring(1);
-    if (cleanedHex != null) {
-      var code = Color(int.parse('0xFF$cleanedHex'));
-      code = code.withOpacity(.6);
-      return InkWell(
-        child: Container(
-          margin: EdgeInsets.only(top: 5),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.all(Radius.circular(10)),
-            color: code,
-          ),
-          child: Container(
-            padding: const EdgeInsets.all(10),
-            //decoration: Common.getBoxDecoration(code, 10.0, code),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Image.asset(
-                  'assets/images/ic_home_bucket.png',
-                  width: 100,
-                ),
-                Expanded(
-                    child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                      Text(
-                        item?.dailyBanner?.text ?? "",
-                        style: const TextStyle(
-                            color: AppColors.white,
-                            fontSize: Fontsize.normal1,
-                            fontFamily: 'Ubuntu',
-                            fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Text(
-                        item?.dailyBanner?.subtext1 ?? "",
-                        style: const TextStyle(
-                            color: AppColors.white,
-                            fontStyle: FontStyle.italic,
-                            fontSize: Fontsize.normal2,
-                            fontFamily: 'Ubuntu',
-                            fontWeight: FontWeight.w500),
-                      ),
-                      /*const SizedBox(height: 5,),
-                              Text(item?.dailyBanner?.subtext2 ?? "",
-                                style: const TextStyle(
-                                    color: AppColors.white,
-                                    fontSize: Fontsize.normal2_1,
-                                    fontFamily: 'Ubuntu',
-                                    fontWeight: FontWeight.normal),
-                              )*/
-                    ])),
-                SvgPicture.asset('assets/images/ic_forward.svg')
-              ],
-            ),
-          ),
-        ),
-        onTap: () {
-          navigate(item?.dailyBanner?.action ?? "");
-        },
-      );
-    }
-  }
+  // membershipCard(SuccessHome state) {
+  //   var item = state.homeResponse.data;
+  //   var hex = item?.dailyBanner?.colorCode;
+  //   String? cleanedHex = hex?.substring(1);
+  //   if (cleanedHex != null) {
+  //     var code = Color(int.parse('0xFF$cleanedHex'));
+  //     code = code.withOpacity(.6);
+  //     return InkWell(
+  //       child: Container(
+  //         margin: EdgeInsets.only(top: 5),
+  //         decoration: BoxDecoration(
+  //           borderRadius: BorderRadius.all(Radius.circular(10)),
+  //           color: code,
+  //         ),
+  //         child: Container(
+  //           padding: const EdgeInsets.all(10),
+  //           //decoration: Common.getBoxDecoration(code, 10.0, code),
+  //           child: Row(
+  //             crossAxisAlignment: CrossAxisAlignment.center,
+  //             children: [
+  //               Image.asset(
+  //                 'assets/images/ic_home_bucket.png',
+  //                 width: 100,
+  //               ),
+  //               Expanded(
+  //                   child: Column(
+  //                       crossAxisAlignment: CrossAxisAlignment.start,
+  //                       children: [
+  //                     Text(
+  //                       item?.dailyBanner?.text ?? "",
+  //                       style: const TextStyle(
+  //                           color: AppColors.white,
+  //                           fontSize: Fontsize.normal1,
+  //                           fontFamily: 'Ubuntu',
+  //                           fontWeight: FontWeight.bold),
+  //                     ),
+  //                     const SizedBox(
+  //                       height: 5,
+  //                     ),
+  //                     Text(
+  //                       item?.dailyBanner?.subtext1 ?? "",
+  //                       style: const TextStyle(
+  //                           color: AppColors.white,
+  //                           fontStyle: FontStyle.italic,
+  //                           fontSize: Fontsize.normal2,
+  //                           fontFamily: 'Ubuntu',
+  //                           fontWeight: FontWeight.w500),
+  //                     ),
+  //                     /*const SizedBox(height: 5,),
+  //                             Text(item?.dailyBanner?.subtext2 ?? "",
+  //                               style: const TextStyle(
+  //                                   color: AppColors.white,
+  //                                   fontSize: Fontsize.normal2_1,
+  //                                   fontFamily: 'Ubuntu',
+  //                                   fontWeight: FontWeight.normal),
+  //                             )*/
+  //                   ])),
+  //               SvgPicture.asset('assets/images/ic_forward.svg')
+  //             ],
+  //           ),
+  //         ),
+  //       ),
+  //       onTap: () {
+  //         navigate(item?.dailyBanner?.action ?? "");
+  //       },
+  //     );
+  //   }
+  // }
 
   stepsTemplate(String stepNumber, String title, String substring) {
     return Container(
@@ -2236,8 +2231,8 @@ class _HomeScreen extends State<HomeScreen> with TickerProviderStateMixin {
     // widget.products?.piece != null
     //     ? "${widget.products?.piece} pieces $minMaxWeight"
     //     : minMaxWeight,
-    num minWeight = state.homeResponse.data?.deal!.minWeight ?? 0.0;
-    num maxWeight = state.homeResponse.data?.deal!.maxWeight ?? 0.0;
+    double minWeight = state.homeResponse.data?.deal!.minWeight ?? 0.0;
+    double maxWeight = state.homeResponse.data?.deal!.maxWeight ?? 0.0;
     if (minWeight > 0) {
       minMaxWeight =
           "(${minWeight.toStringAsFixed(0)} - ${maxWeight.toStringAsFixed(0)} ${state.homeResponse.data?.deal!.maxWeightUnit})";

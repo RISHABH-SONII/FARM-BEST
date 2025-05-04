@@ -16,36 +16,73 @@ class HomeCubit extends Cubit<HomeState> {
   getInitial(){
     emit(InitialHome());
   }
-
   getHome() async {
+    print('getHome called');
     Common.showLoader();
     try {
       final homeData = await homeRepository.getHome();
       Common.hideLoader();
-      if (homeData != null) {
 
-        if(homeData.data?.user!=null){
-          var user = homeData.data?.user;
-          MixpanelController().registerUser(user!!);
+      if (homeData != null) {
+        if(homeData.data?.user != null) {
+          var user = homeData.data!.user!;
+          MixpanelController().registerUser(user);
         }
 
-        if(homeData.data?.membership?.status == Constants.active){
+        if(homeData.data?.membership?.status == Constants.active) {
           MixpanelController().home_members(
-              homeData.data?.user?.wallet?.balance.toString()??"",
-              homeData.data?.membership?.expiresAt?.toString()??""
+              homeData.data?.user?.wallet?.balance.toString() ?? "",
+              homeData.data?.membership?.expiresAt?.toString() ?? ""
           );
         } else {
-          MixpanelController().home_non_members("home", homeData.data?.user?.id??"");
+          MixpanelController().home_non_members("home", homeData.data?.user?.id ?? "");
         }
         emit(SuccessHome(homeData));
       } else {
         emit(ErrorHome());
       }
-    }catch(e){
-      print(e);
+    } catch(e, stackTrace) {
+      Common.hideLoader();
+      print("getHome error: $e");
+      print("Stack trace: $stackTrace");
       emit(ErrorHome());
     }
   }
+  // getHome() async {
+  //   print('getHome called');
+  //   Common.showLoader();
+  //   print('Loader shown');
+  //   try {
+  //     print('Calling homeRepository.getHome()...');
+  //     final homeData = await homeRepository.getHome();
+  //     print('homeRepository.getHome() completed');
+  //     Common.hideLoader();
+  //     print('Loader hidden');
+  //     if (homeData != null) {
+  //       print('homeData is not null');
+  //       if(homeData.data?.user!=null){
+  //         var user = homeData.data?.user;
+  //         MixpanelController().registerUser(user!!);
+  //       }
+  //
+  //       if(homeData.data?.membership?.status == Constants.active){
+  //         MixpanelController().home_members(
+  //             homeData.data?.user?.wallet?.balance.toString()??"",
+  //             homeData.data?.membership?.expiresAt?.toString()??""
+  //         );
+  //       } else {
+  //         MixpanelController().home_non_members("home", homeData.data?.user?.id??"");
+  //       }
+  //       emit(SuccessHome(homeData));
+  //     } else {
+  //       emit(ErrorHome());
+  //     }
+  //   }catch(e){
+  //     Common.hideLoader();
+  //     print("getHome error:$e");
+  //     emit(ErrorHome());
+  //   }
+  // }
 
 
   updatePaymentStatus(String? paymentId, String? orderId) async {
